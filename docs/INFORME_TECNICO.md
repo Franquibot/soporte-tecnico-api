@@ -2,12 +2,11 @@
 
 ## API REST de solicitudes de soporte técnico
 
-Asignatura: Desarrollo backend
+Asignatura: Desarrollo de los Componentes del Negocio
+Docente: Mechan Timana Luis Alexander
 Fecha: 27 de noviembre de 2026
-Integrante que publica: Eduardo
+Integrante: Eduardo Gonzales
 Repositorio: https://github.com/Franquibot/soporte-tecnico-api
-
-El trabajo está repartido en tres roles, que es la modalidad grupal pedida. En esta carátula figura Eduardo porque es la identidad disponible en el equipo y en la cuenta que publica el repositorio.
 
 El PDF listo para EVA está en [INFORME_TECNICO.pdf](INFORME_TECNICO.pdf).
 
@@ -74,13 +73,9 @@ Los DTO usan `@NotBlank`, `@NotNull`, `@Email` y `@Size`. `ManejadorExcepciones`
 | Cliente o técnico inexistente al guardar, o baja bloqueada | 409 |
 | Fallo no previsto | 500, sin traza |
 
-## 8. Roles del equipo
+## 8. Desarrollo
 
-| Rol | Responsabilidad |
-| --- | --- |
-| Modelos y validación | Entidades, enums, DTO y anotaciones `@NotBlank`, `@Email`, `@NotNull` y `@Size` |
-| Servicios | Interfaces, mapas en memoria, datos de ejemplo y reglas de negocio |
-| API, pruebas y documentación | Controladores, `@ControllerAdvice`, Swagger, colección de Postman, README e informe |
+El proyecto lo desarrolló Eduardo Gonzales. Cubrió el modelo y las validaciones, los servicios con los mapas en memoria, los controladores, el manejo de errores, Swagger, la colección de Postman, el README y este informe.
 
 ## 9. Pruebas
 
