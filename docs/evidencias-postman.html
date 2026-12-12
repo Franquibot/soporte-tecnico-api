@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Pruebas funcionales - API Soporte Tecnico</title>
+<style>
+  body { font-family: Segoe UI, Arial, sans-serif; background:#0b1220; color:#e5e7eb; margin:0; padding:24px; }
+  h1 { margin:0 0 8px; font-size:28px; }
+  .meta { color:#94a3b8; margin-bottom:24px; }
+  .card { background:#111827; border:1px solid #1f2937; border-radius:12px; padding:16px; margin-bottom:16px; }
+  header { display:flex; gap:12px; align-items:center; margin-bottom:8px; }
+  .method { font-weight:700; padding:4px 8px; border-radius:6px; font-size:12px; }
+  .GET { background:#1d4ed8; }
+  .POST { background:#047857; }
+  .PUT { background:#b45309; }
+  .DELETE { background:#be123c; }
+  .name { flex:1; font-weight:600; }
+  .status { padding:4px 10px; border-radius:999px; color:#fff; font-weight:700; font-size:12px; }
+  .url { color:#93c5fd; font-family:Consolas, monospace; font-size:13px; margin-bottom:10px; word-break:break-all; }
+  h4 { margin:12px 0 6px; color:#cbd5e1; font-size:13px; }
+  pre { background:#020617; border:1px solid #1e293b; border-radius:8px; padding:12px; overflow:auto; font-size:12px; line-height:1.45; }
+  .ok { color:#34d399; font-weight:700; }
+</style>
+</head>
+<body>
+  <h1>Pruebas funcionales (estilo Postman)</h1>
+  <div class="meta">
+    Proyecto: API Soporte Tecnico · Autor: Eduardo · Fecha: 2026-12-12<br/>
+    Repo: https://github.com/Franquibot/soporte-tecnico-api<br/>
+    Resultado: <span class="ok">8/8 pruebas ejecutadas</span>
+  </div>
+  
+    <section class="card" id="test-1">
+      <header>
+        <span class="method GET">GET</span>
+        <span class="name">Listar solicitudes</span>
+        <span class="status" style="background:#10b981">200</span>
+      </header>
+      <div class="url">http://localhost:8080/api/solicitudes</div>
+      
+      <h4>Response</h4>
+      <pre>[
+  {
+    "id": 1,
+    "titulo": "Cable de red danado",
+    "descripcion": "Tecnico asignado, se programo visita.",
+    "prioridad": "ALTA",
+    "estado": "EN_PROCESO",
+    "clienteId": 1,
+    "tecnicoId": 1,
+    "fechaCreacion": "2026-12-12T10:01:21.092553",
+    "fechaActualizacion": "2026-12-12T10:30:12.9665657"
+  },
+  {
+    "id": 5,
+    "titulo": "Cable de red danado",
+    "descripcion": "El punto de red del escritorio 4 no tiene enlace.",
+    "prioridad": "ALTA",
+    "estado": "ABIERTA",
+    "clienteId": 1,
+    "tecnicoId": 1,
+    "fechaCreacion": "2026-12-12T10:30:12.8575316",
+    "fechaActualizacion": "2026-12-12T10:30:12.8575316"
+  },
+  {
+    "id": 7,
+    "titulo": "Cable de red danado",
+    "descripcion": "El punto de red del escritorio 4 no tiene enlace.",
+    "prioridad": "ALTA",
+    "estado": "ABIERTA",
+    "clienteId": 1,
+    "tecnicoId": 1,
+    "fechaCreacion": "2026-12-12T10:30:20.384064",
+    "fechaActualizacion": "2026-12-12T10:30:20.384064"
+  }
+]</pre>
+    </section>
+
+    <section class="card" id="test-2">
+      <header>
+        <span class="method POST">POST</span>
+        <span class="name">Crear solicitud</span>
+        <span class="status" style="background:#10b981">201</span>
+      </header>
+      <div class="url">http://localhost:8080/api/solicitudes</div>
+      <h4>Body (request)</h4><pre>{
+  "titulo": "Impresora no responde",
+  "descripcion": "La impresora de la oficina 3 no imprime desde ayer.",
+  "prioridad": "MEDIA",
+  "clienteId": 1,
+  "tecnicoId": 1
+}</pre>
+      <h4>Response</h4>
+      <pre>{
+  "id": 8,
+  "titulo": "Impresora no responde",
+  "descripcion": "La impresora de la oficina 3 no imprime desde ayer.",
+  "prioridad": "MEDIA",
+  "estado": "ABIERTA",
+  "clienteId": 1,
+  "tecnicoId": 1,
+  "fechaCreacion": "2026-12-12T10:37:28.3666377",
+  "fechaActualizacion": "2026-12-12T10:37:28.3666377"
+}</pre>
+    </section>
+
+    <section class="card" id="test-3">
+      <header>
+        <span class="method PUT">PUT</span>
+        <span class="name">Actualizar solicitud</span>
+        <span class="status" style="background:#10b981">200</span>
+      </header>
+      <div class="url">http://localhost:8080/api/solicitudes/1</div>
+      <h4>Body (request)</h4><pre>{
+  "titulo": "Impresora no responde",
+  "descripcion": "Se reviso el driver y sigue fallando. Requiere visita.",
+  "prioridad": "ALTA",
+  "estado": "EN_PROCESO",
+  "clienteId": 1,
+  "tecnicoId": 1
+}</pre>
+      <h4>Response</h4>
+      <pre>{
+  "id": 1,
+  "titulo": "Impresora no responde",
+  "descripcion": "Se reviso el driver y sigue fallando. Requiere visita.",
+  "prioridad": "ALTA",
+  "estado": "EN_PROCESO",
+  "clienteId": 1,
+  "tecnicoId": 1,
+  "fechaCreacion": "2026-12-12T10:01:21.092553",
+  "fechaActualizacion": "2026-12-12T10:37:28.3830329"
+}</pre>
+    </section>
+
+    <section class="card" id="test-4">
+      <header>
+        <span class="method POST">POST</span>
+        <span class="name">Validacion - datos invalidos</span>
+        <span class="status" style="background:#f59e0b">400</span>
+      </header>
+      <div class="url">http://localhost:8080/api/solicitudes</div>
+      <h4>Body (request)</h4><pre>{
+  "titulo": "ab"
+}</pre>
+      <h4>Response</h4>
+      <pre>{
+  "timestamp": "2026-12-12T10:37:28.3945323",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "Error de validación en los datos de entrada",
+  "path": "/api/solicitudes",
+  "details": [
+    "prioridad: La prioridad es obligatoria",
+    "clienteId: El ID del cliente es obligatorio",
+    "titulo: El título debe tener entre 5 y 150 caracteres",
+    "descripcion: La descripción es obligatoria"
+  ]
+}</pre>
+    </section>
+
+    <section class="card" id="test-5">
+      <header>
+        <span class="method GET">GET</span>
+        <span class="name">Error 404 - no encontrada</span>
+        <span class="status" style="background:#f59e0b">404</span>
+      </header>
+      <div class="url">http://localhost:8080/api/solicitudes/999</div>
+      
+      <h4>Response</h4>
+      <pre>{
+  "timestamp": "2026-12-12T10:37:28.3980831",
+  "status": 404,
+  "error": "Not Found",
+  "message": "Solicitud no encontrada con id: 999",
+  "path": "/api/solicitudes/999",
+  "details": null
+}</pre>
+    </section>
+
+    <section class="card" id="test-6">
+      <header>
+        <span class="method DELETE">DELETE</span>
+        <span class="name">Eliminar solicitud</span>
+        <span class="status" style="background:#10b981">204</span>
+      </header>
+      <div class="url">http://localhost:8080/api/solicitudes/8</div>
+      
+      <h4>Response</h4>
+      <pre>(sin cuerpo)</pre>
+    </section>
+
+    <section class="card" id="test-7">
+      <header>
+        <span class="method GET">GET</span>
+        <span class="name">Listar clientes</span>
+        <span class="status" style="background:#10b981">200</span>
+      </header>
+      <div class="url">http://localhost:8080/api/clientes</div>
+      
+      <h4>Response</h4>
+      <pre>[
+  {
+    "id": 1,
+    "nombre": "Ana Perez",
+    "email": "ana.perez@cliente.com",
+    "telefono": "987654321",
+    "empresa": "TechCorp SAC"
+  },
+  {
+    "id": 2,
+    "nombre": "Luis Mendoza",
+    "email": "luis@empresa.com",
+    "telefono": "912345678",
+    "empresa": "Innova Soft"
+  }
+]</pre>
+    </section>
+
+    <section class="card" id="test-8">
+      <header>
+        <span class="method GET">GET</span>
+        <span class="name">Listar tecnicos</span>
+        <span class="status" style="background:#10b981">200</span>
+      </header>
+      <div class="url">http://localhost:8080/api/tecnicos</div>
+      
+      <h4>Response</h4>
+      <pre>[
+  {
+    "id": 1,
+    "nombre": "Carlos Ruiz",
+    "email": "carlos.ruiz@soporte.com",
+    "especialidad": "Redes e infraestructura",
+    "disponible": true
+  },
+  {
+    "id": 2,
+    "nombre": "Maria Gomez",
+    "email": "maria@soporte.com",
+    "especialidad": "Apps",
+    "disponible": true
+  }
+]</pre>
+    </section>
+</body>
+</html>

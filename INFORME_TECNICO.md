@@ -1,24 +1,33 @@
 # Informe técnico — API de Soporte Técnico
 
-> Este documento sirve de base para el PDF que se sube a EVA. Completa tu nombre, capturas de Postman y el enlace del repositorio.
+> Versión PDF lista para EVA: `INFORME_TECNICO.pdf` (también en el Escritorio como `INFORME_TECNICO_Soporte_API.pdf`).  
+> HTML con capturas embebidas: `docs/INFORME_TECNICO.html`.
 
 ## 1. Descripción del proyecto
 
-Se desarrolló una API RESTful con **Java 17** y **Spring Boot** para gestionar solicitudes de soporte técnico de una empresa de servicios. El objetivo es reemplazar el registro en papel y correos desordenados por un sistema centralizado que permita **crear, consultar, actualizar y eliminar** solicitudes de forma eficiente.
+Se desarrolló una API RESTful con **Java 17** y **Spring Boot 3** para gestionar solicitudes de soporte técnico de una empresa de servicios. El objetivo es reemplazar el registro en papel y correos desordenados por un sistema centralizado que permita **crear, consultar, actualizar y eliminar** solicitudes de forma eficiente.
 
 El almacenamiento es **en memoria** (estructuras `ConcurrentHashMap` / `List`), sin base de datos, conforme al alcance del enunciado. Los datos se pierden al detener la aplicación.
 
+### Objetivos cumplidos
+
+- CRUD completo de Solicitudes, Clientes y Técnicos.
+- Arquitectura por capas (`controller`, `service`, `model`).
+- Validaciones con anotaciones (`@Valid`, `@NotBlank`, `@NotNull`, `@Email`, `@Size`).
+- Manejo centralizado de errores (`@RestControllerAdvice`).
+- Documentación Swagger/OpenAPI y colección Postman.
+
 ## 2. Enlace del repositorio
 
-- URL del repositorio: https://github.com/Franquibot/soporte-tecnico-api
-- Acceso de lectura habilitado para el docente: Sí (repositorio público)
+- URL: https://github.com/Franquibot/soporte-tecnico-api
+- Acceso de lectura para el docente: **Sí** (repositorio público)
 
 ## 3. Estructura general del código
 
 | Paquete | Responsabilidad |
 |---------|-----------------|
 | `controller` | Expone los endpoints REST (GET, POST, PUT, DELETE) |
-| `service` / `service.impl` | Lógica de negocio e interfaces |
+| `service` / `service.impl` | Lógica de negocio e interfaces; almacenamiento en memoria |
 | `model` | Clases `Cliente`, `Tecnico`, `Solicitud` y enums |
 | `exception` | Excepciones de negocio y `@RestControllerAdvice` |
 | `config` | Configuración de Swagger / OpenAPI |
@@ -29,42 +38,45 @@ El almacenamiento es **en memoria** (estructuras `ConcurrentHashMap` / `List`), 
 2. **Service** → aplica reglas de negocio (existencia de cliente/técnico, estados no editables, etc.).
 3. **Model** → representa los datos tipados en Java.
 
-### Validaciones
+### Endpoints principales
 
-Se usan anotaciones como `@NotBlank`, `@NotNull`, `@Email`, `@Size`. Los errores se devuelven de forma uniforme mediante `GlobalExceptionHandler`.
-
-### Documentación
-
-Swagger UI disponible en `http://localhost:8080/swagger-ui.html`.
+- `/api/solicitudes` — CRUD de tickets de soporte
+- `/api/clientes` — CRUD de clientes
+- `/api/tecnicos` — CRUD de técnicos
+- `/swagger-ui.html` — documentación interactiva
 
 ## 4. Pruebas funcionales con Postman
 
-Importar la colección `postman/Soporte_API.postman_collection.json` y ejecutar, como mínimo:
+Colección: `postman/Soporte_API.postman_collection.json`  
+Evidencias generadas: `docs/evidencias-postman.html` y capturas en `docs/capturas/`
 
-1. GET listar solicitudes  
-2. POST crear solicitud  
-3. PUT actualizar solicitud  
-4. DELETE eliminar solicitud  
-5. POST con datos inválidos (validación)  
-6. GET con ID inexistente (404)
+| # | Prueba | Resultado |
+|---|--------|-----------|
+| 1 | GET listar solicitudes | 200 OK |
+| 2 | POST crear solicitud | 201 Created |
+| 3 | PUT actualizar solicitud | 200 OK |
+| 4 | POST datos inválidos | 400 Bad Request |
+| 5 | GET ID inexistente | 404 Not Found |
+| 6 | DELETE eliminar solicitud | 204 No Content |
+| 7 | Swagger UI | 200 OK |
 
-**Capturas:** (pegar aquí las capturas de pantalla de Postman)
-
-- [ ] Captura GET  
-- [ ] Captura POST  
-- [ ] Captura PUT  
-- [ ] Captura DELETE  
-- [ ] Captura error de validación  
-- [ ] Captura 404  
+Las capturas están incluidas en el PDF (`INFORME_TECNICO.pdf`).
 
 ## 5. Roles del equipo
 
+Aunque el enunciado contempla modalidad grupal de 3 integrantes, este entregable fue desarrollado por **un único integrante**, quien asumió todas las responsabilidades del ciclo de desarrollo.
+
 | Integrante | Rol / aportes |
 |------------|---------------|
-| *(Tu nombre)* | Análisis, modelado, implementación completa (controllers, services, models), validaciones, manejo de errores, documentación Swagger, colección Postman, README e informe |
-
-> Nota: el enunciado contempla modalidad grupal de 3 integrantes. En este entregable el desarrollo fue realizado por un único integrante, asumiendo todas las responsabilidades del ciclo de desarrollo.
+| Eduardo | Análisis, modelado, implementación completa (controllers, services, models), validaciones, manejo de errores, documentación Swagger, colección Postman, README e informe técnico |
 
 ## 6. Cómo instalar y ejecutar
 
 Ver el archivo `README.md` del repositorio.
+
+```bash
+mvnw.cmd spring-boot:run
+```
+
+- API: http://localhost:8080  
+- Swagger: http://localhost:8080/swagger-ui.html  

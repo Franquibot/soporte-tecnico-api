@@ -1,0 +1,4 @@
+{
+    "body":  "{\"id\":1,\"titulo\":\"Cable de red danado\",\"descripcion\":\"Tecnico asignado, se programo visita.\",\"prioridad\":\"ALTA\",\"estado\":\"EN_PROCESO\",\"clienteId\":1,\"tecnicoId\":1,\"fechaCreacion\":\"2026-12-12T10:01:21.092553\",\"fechaActualizacion\":\"2026-12-12T10:30:12.9665657\"}",
+    "status":  200
+}

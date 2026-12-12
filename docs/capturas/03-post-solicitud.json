@@ -1,0 +1,4 @@
+{
+    "body":  "{\"id\":5,\"titulo\":\"Cable de red danado\",\"descripcion\":\"El punto de red del escritorio 4 no tiene enlace.\",\"prioridad\":\"ALTA\",\"estado\":\"ABIERTA\",\"clienteId\":1,\"tecnicoId\":1,\"fechaCreacion\":\"2026-12-12T10:30:12.8575316\",\"fechaActualizacion\":\"2026-12-12T10:30:12.8575316\"}",
+    "status":  201
+}

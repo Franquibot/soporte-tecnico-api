@@ -103,10 +103,17 @@ Al arrancar la aplicación se cargan:
 - Manejo centralizado de errores (`@RestControllerAdvice`)
 - SpringDoc OpenAPI (Swagger UI)
 
+## Informe técnico
+
+- PDF: [`INFORME_TECNICO.pdf`](INFORME_TECNICO.pdf)
+- Base Markdown: [`INFORME_TECNICO.md`](INFORME_TECNICO.md)
+- Capturas de pruebas: [`docs/capturas/`](docs/capturas/)
+- Evidencias HTML: [`docs/evidencias-postman.html`](docs/evidencias-postman.html)
+
 ## Repositorio
 
 Código fuente público: [https://github.com/Franquibot/soporte-tecnico-api](https://github.com/Franquibot/soporte-tecnico-api)
 
 ## Autor
 
-Desarrollo individual — curso *Desarrollo de componente del negocio*.
+Desarrollo individual (Eduardo) — curso *Desarrollo de componente del negocio*.

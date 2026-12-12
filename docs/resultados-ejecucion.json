@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Listar solicitudes",
+    "method": "GET",
+    "url": "http://localhost:8080/api/solicitudes",
+    "requestBody": null,
+    "status": 200,
+    "response": "[\n  {\n    \"id\": 1,\n    \"titulo\": \"Cable de red danado\",\n    \"descripcion\": \"Tecnico asignado, se programo visita.\",\n    \"prioridad\": \"ALTA\",\n    \"estado\": \"EN_PROCESO\",\n    \"clienteId\": 1,\n    \"tecnicoId\": 1,\n    \"fechaCreacion\": \"2026-12-12T10:01:21.092553\",\n    \"fechaActualizacion\": \"2026-12-12T10:30:12.9665657\"\n  },\n  {\n    \"id\": 5,\n    \"titulo\": \"Cable de red danado\",\n    \"descripcion\": \"El punto de red del escritorio 4 no tiene enlace.\",\n    \"prioridad\": \"ALTA\",\n    \"estado\": \"ABIERTA\",\n    \"clienteId\": 1,\n    \"tecnicoId\": 1,\n    \"fechaCreacion\": \"2026-12-12T10:30:12.8575316\",\n    \"fechaActualizacion\": \"2026-12-12T10:30:12.8575316\"\n  },\n  {\n    \"id\": 7,\n    \"titulo\": \"Cable de red danado\",\n    \"descripcion\": \"El punto de red del escritorio 4 no tiene enlace.\",\n    \"prioridad\": \"ALTA\",\n    \"estado\": \"ABIERTA\",\n    \"clienteId\": 1,\n    \"tecnicoId\": 1,\n    \"fechaCreacion\": \"2026-12-12T10:30:20.384064\",\n    \"fechaActualizacion\": \"2026-12-12T10:30:20.384064\"\n  }\n]"
+  },
+  {
+    "name": "Crear solicitud",
+    "method": "POST",
+    "url": "http://localhost:8080/api/solicitudes",
+    "requestBody": "{\n  \"titulo\": \"Impresora no responde\",\n  \"descripcion\": \"La impresora de la oficina 3 no imprime desde ayer.\",\n  \"prioridad\": \"MEDIA\",\n  \"clienteId\": 1,\n  \"tecnicoId\": 1\n}",
+    "status": 201,
+    "response": "{\n  \"id\": 8,\n  \"titulo\": \"Impresora no responde\",\n  \"descripcion\": \"La impresora de la oficina 3 no imprime desde ayer.\",\n  \"prioridad\": \"MEDIA\",\n  \"estado\": \"ABIERTA\",\n  \"clienteId\": 1,\n  \"tecnicoId\": 1,\n  \"fechaCreacion\": \"2026-12-12T10:37:28.3666377\",\n  \"fechaActualizacion\": \"2026-12-12T10:37:28.3666377\"\n}"
+  },
+  {
+    "name": "Actualizar solicitud",
+    "method": "PUT",
+    "url": "http://localhost:8080/api/solicitudes/1",
+    "requestBody": "{\n  \"titulo\": \"Impresora no responde\",\n  \"descripcion\": \"Se reviso el driver y sigue fallando. Requiere visita.\",\n  \"prioridad\": \"ALTA\",\n  \"estado\": \"EN_PROCESO\",\n  \"clienteId\": 1,\n  \"tecnicoId\": 1\n}",
+    "status": 200,
+    "response": "{\n  \"id\": 1,\n  \"titulo\": \"Impresora no responde\",\n  \"descripcion\": \"Se reviso el driver y sigue fallando. Requiere visita.\",\n  \"prioridad\": \"ALTA\",\n  \"estado\": \"EN_PROCESO\",\n  \"clienteId\": 1,\n  \"tecnicoId\": 1,\n  \"fechaCreacion\": \"2026-12-12T10:01:21.092553\",\n  \"fechaActualizacion\": \"2026-12-12T10:37:28.3830329\"\n}"
+  },
+  {
+    "name": "Validacion - datos invalidos",
+    "method": "POST",
+    "url": "http://localhost:8080/api/solicitudes",
+    "requestBody": "{\n  \"titulo\": \"ab\"\n}",
+    "status": 400,
+    "response": "{\n  \"timestamp\": \"2026-12-12T10:37:28.3945323\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"message\": \"Error de validación en los datos de entrada\",\n  \"path\": \"/api/solicitudes\",\n  \"details\": [\n    \"prioridad: La prioridad es obligatoria\",\n    \"clienteId: El ID del cliente es obligatorio\",\n    \"titulo: El título debe tener entre 5 y 150 caracteres\",\n    \"descripcion: La descripción es obligatoria\"\n  ]\n}"
+  },
+  {
+    "name": "Error 404 - no encontrada",
+    "method": "GET",
+    "url": "http://localhost:8080/api/solicitudes/999",
+    "requestBody": null,
+    "status": 404,
+    "response": "{\n  \"timestamp\": \"2026-12-12T10:37:28.3980831\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"message\": \"Solicitud no encontrada con id: 999\",\n  \"path\": \"/api/solicitudes/999\",\n  \"details\": null\n}"
+  },
+  {
+    "name": "Eliminar solicitud",
+    "method": "DELETE",
+    "url": "http://localhost:8080/api/solicitudes/8",
+    "requestBody": null,
+    "status": 204,
+    "response": "(sin cuerpo)"
+  },
+  {
+    "name": "Listar clientes",
+    "method": "GET",
+    "url": "http://localhost:8080/api/clientes",
+    "requestBody": null,
+    "status": 200,
+    "response": "[\n  {\n    \"id\": 1,\n    \"nombre\": \"Ana Perez\",\n    \"email\": \"ana.perez@cliente.com\",\n    \"telefono\": \"987654321\",\n    \"empresa\": \"TechCorp SAC\"\n  },\n  {\n    \"id\": 2,\n    \"nombre\": \"Luis Mendoza\",\n    \"email\": \"luis@empresa.com\",\n    \"telefono\": \"912345678\",\n    \"empresa\": \"Innova Soft\"\n  }\n]"
+  },
+  {
+    "name": "Listar tecnicos",
+    "method": "GET",
+    "url": "http://localhost:8080/api/tecnicos",
+    "requestBody": null,
+    "status": 200,
+    "response": "[\n  {\n    \"id\": 1,\n    \"nombre\": \"Carlos Ruiz\",\n    \"email\": \"carlos.ruiz@soporte.com\",\n    \"especialidad\": \"Redes e infraestructura\",\n    \"disponible\": true\n  },\n  {\n    \"id\": 2,\n    \"nombre\": \"Maria Gomez\",\n    \"email\": \"maria@soporte.com\",\n    \"especialidad\": \"Apps\",\n    \"disponible\": true\n  }\n]"
+  }
+]

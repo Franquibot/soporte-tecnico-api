@@ -1,0 +1,4 @@
+{
+    "body":  "{\"timestamp\":\"2026-12-12T10:30:12.9820786\",\"status\":400,\"error\":\"Bad Request\",\"message\":\"Error de validación en los datos de entrada\",\"path\":\"/api/solicitudes\",\"details\":[\"descripcion: La descripción es obligatoria\",\"prioridad: La prioridad es obligatoria\",\"titulo: El título debe tener entre 5 y 150 caracteres\",\"clienteId: El ID del cliente es obligatorio\"]}",
+    "status":  400
+}
