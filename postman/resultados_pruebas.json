@@ -1,0 +1,14 @@
+[
+  {"Test":"GET clientes","Expected":200,"Got":200,"OK":true},
+  {"Test":"GET tecnicos","Expected":200,"Got":200,"OK":true},
+  {"Test":"GET solicitudes","Expected":200,"Got":200,"OK":true},
+  {"Test":"GET solicitud 1","Expected":200,"Got":200,"OK":true},
+  {"Test":"POST cliente","Expected":201,"Got":201,"OK":true},
+  {"Test":"POST tecnico","Expected":201,"Got":201,"OK":true},
+  {"Test":"POST solicitud","Expected":201,"Got":201,"OK":true},
+  {"Test":"PUT solicitud","Expected":200,"Got":200,"OK":true},
+  {"Test":"Validacion 400","Expected":400,"Got":400,"OK":true},
+  {"Test":"404 solicitud","Expected":404,"Got":404,"OK":true},
+  {"Test":"DELETE solicitud","Expected":204,"Got":204,"OK":true},
+  {"Test":"Swagger UI","Expected":200,"Got":200,"OK":true}
+]

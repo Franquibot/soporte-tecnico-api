@@ -1,0 +1,229 @@
+{
+  "info": {
+    "name": "API Soporte Técnico",
+    "description": "Colección de pruebas funcionales CRUD para la API de soporte técnico.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Listar clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/clientes"
+          }
+        },
+        {
+          "name": "Obtener cliente por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/clientes/1"
+          }
+        },
+        {
+          "name": "Crear cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Luis Mendoza\",\n  \"email\": \"luis.mendoza@empresa.com\",\n  \"telefono\": \"912345678\",\n  \"empresa\": \"Innova Soft\"\n}"
+            },
+            "url": "{{baseUrl}}/api/clientes"
+          }
+        },
+        {
+          "name": "Actualizar cliente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Luis Mendoza Actualizado\",\n  \"email\": \"luis.mendoza@empresa.com\",\n  \"telefono\": \"912345678\",\n  \"empresa\": \"Innova Soft SAC\"\n}"
+            },
+            "url": "{{baseUrl}}/api/clientes/2"
+          }
+        },
+        {
+          "name": "Eliminar cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/clientes/2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Técnicos",
+      "item": [
+        {
+          "name": "Listar técnicos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tecnicos"
+          }
+        },
+        {
+          "name": "Obtener técnico por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tecnicos/1"
+          }
+        },
+        {
+          "name": "Crear técnico",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"María Gómez\",\n  \"email\": \"maria.gomez@soporte.com\",\n  \"especialidad\": \"Soporte de aplicaciones\",\n  \"disponible\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/tecnicos"
+          }
+        },
+        {
+          "name": "Actualizar técnico",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"María Gómez\",\n  \"email\": \"maria.gomez@soporte.com\",\n  \"especialidad\": \"Base de datos\",\n  \"disponible\": false\n}"
+            },
+            "url": "{{baseUrl}}/api/tecnicos/2"
+          }
+        },
+        {
+          "name": "Eliminar técnico",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/tecnicos/2"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Solicitudes",
+      "item": [
+        {
+          "name": "Listar solicitudes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/solicitudes"
+          }
+        },
+        {
+          "name": "Obtener solicitud por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/solicitudes/1"
+          }
+        },
+        {
+          "name": "Crear solicitud",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Impresora no responde\",\n  \"descripcion\": \"La impresora de la oficina 3 no imprime desde ayer.\",\n  \"prioridad\": \"MEDIA\",\n  \"clienteId\": 1,\n  \"tecnicoId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/solicitudes"
+          }
+        },
+        {
+          "name": "Actualizar solicitud",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Impresora no responde\",\n  \"descripcion\": \"Se revisó el driver y sigue fallando. Requiere visita presencial.\",\n  \"prioridad\": \"ALTA\",\n  \"estado\": \"EN_PROCESO\",\n  \"clienteId\": 1,\n  \"tecnicoId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/solicitudes/1"
+          }
+        },
+        {
+          "name": "Eliminar solicitud",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/api/solicitudes/2"
+          }
+        },
+        {
+          "name": "Validación - solicitud inválida",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"ab\",\n  \"descripcion\": \"corto\",\n  \"prioridad\": null,\n  \"clienteId\": null\n}"
+            },
+            "url": "{{baseUrl}}/api/solicitudes"
+          }
+        },
+        {
+          "name": "Error - solicitud no encontrada",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/solicitudes/999"
+          }
+        }
+      ]
+    }
+  ]
+}
