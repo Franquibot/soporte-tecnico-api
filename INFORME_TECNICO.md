@@ -1,91 +1,45 @@
 # Informe técnico — API de Gestión de Solicitudes de Soporte Técnico
 
-> PDF para EVA: `INFORME_TECNICO.pdf` (copia en Escritorio: `INFORME_TECNICO_Soporte_API.pdf`).  
-> Formato alineado a sustentación ZEGEL / APA 7.ª ed.  
-> Regenerar: `node docs/generar-informe-zegel.mjs` (API en marcha recomendada solo si se retoman capturas).
+PDF: `INFORME_TECNICO.pdf`  
+Autor: Eduardo Gonzales · ln74138755@zegel.pe  
+Curso: Desarrollo de componente del negocio · ZEGEL
 
----
+## 1. Descripción del proyecto
 
-**ZEGEL** — Escuela de Negocios y Emprendimiento  
-Programa de estudios de Computación e Informática  
-**Curso:** Desarrollo de componente del negocio  
-**Autor:** Eduardo Gonzales · ln74138755@zegel.pe  
-**Modalidad:** Individual  
-Lima, Perú — 12 de diciembre de 2026
+API RESTful con Java 17 y Spring Boot para registrar, consultar, actualizar y eliminar solicitudes de soporte técnico. Almacenamiento en memoria (`ConcurrentHashMap` / `List`), validaciones, manejo centralizado de errores y documentación Swagger.
 
-## Resumen
+## 2. Enlace del repositorio
 
-API RESTful con Java 17 y Spring Boot 3 para registrar, consultar, actualizar y eliminar solicitudes de soporte técnico. Almacenamiento en memoria (`Map` / `List`), arquitectura por capas, validaciones Jakarta, `@RestControllerAdvice`, Swagger y pruebas Postman.
+https://github.com/Franquibot/soporte-tecnico-api  
+Repositorio público con acceso de lectura para el docente.
 
-**Palabras clave:** API REST, Spring Boot, soporte técnico, CRUD, validación, ControllerAdvice, Swagger, Postman.
+## 3. Estructura general del código
 
-## 1. Introducción
+| Paquete | Responsabilidad |
+|---------|-----------------|
+| `controller` | Endpoints REST (GET, POST, PUT, DELETE) |
+| `service` / `service.impl` | Lógica de negocio; almacenamiento en memoria |
+| `model` | Cliente, Tecnico, Solicitud y enums |
+| `exception` | Excepciones y `@RestControllerAdvice` |
+| `config` | Swagger / OpenAPI |
 
-Una empresa de servicios tecnológicos registraba incidencias en papel o correos desordenados. Se desarrolló una API centralizada para gestionar tickets de forma eficiente, tipada y documentada.
+Endpoints: `/api/solicitudes`, `/api/clientes`, `/api/tecnicos`.
 
-## 2. Planteamiento del problema
-
-- Sin trazabilidad ni consistencia de datos.
-- Sin canal único para crear/consultar tickets.
-- Asignación de técnicos informal.
-- Errores de captura no detectados de forma sistemática.
-
-## 3. Objetivos
-
-**General:** Desarrollar una API RESTful con Java/Spring Boot para gestionar soporte técnico con capas, validación y documentación.
-
-**Específicos:** modelar clases; paquetes controller/service/model; CRUD; `@Valid`; `@ControllerAdvice`; Swagger + Postman; publicar en GitHub con README.
-
-## 4. Metodología y arquitectura
-
-Controller (`@Valid`) → Service (reglas + memoria) → Model. Paquetes transversales: `exception`, `config`.
-
-## 5. Modelado de clases
-
-`Cliente`, `Tecnico`, `Solicitud`, enums `Prioridad` y `EstadoSolicitud`. Persistencia simulada con `ConcurrentHashMap` y `AtomicLong`.
-
-## 6. Diseño de la API REST
-
-CRUD en `/api/solicitudes`, `/api/clientes`, `/api/tecnicos`. Swagger: `http://localhost:8080/swagger-ui.html`.
-
-## 7. Implementación
-
-Java 17, Spring Boot 3.2, Validation, SpringDoc, Maven Wrapper.  
-Repo: https://github.com/Franquibot/soporte-tecnico-api
-
-```text
-.\\mvnw.cmd spring-boot:run
-```
-
-## 8. Pruebas funcionales
-
-Ver capturas en `docs/capturas/` y PDF. Resultados: GET 200, POST 201, PUT 200, validación 400, 404, DELETE 204, Swagger 200.
-
-## 9. Resultados
-
-Cumple rúbrica: CRUD, memoria, capas, validaciones, errores centralizados, Swagger, Postman, GitHub + README.
-
-## 10. Roles del equipo
+## 4. Roles del equipo
 
 | Integrante | Rol / aportes |
 |------------|---------------|
-| Eduardo Gonzales | Análisis, modelado, implementación completa, validaciones, errores, Swagger, Postman, README e informe |
+| Eduardo Gonzales | Modelado, controllers, services, models, validaciones, errores, Swagger, Postman, README e informe |
 
-Modalidad individual (el enunciado contempla grupo de 3; este entregable lo asume un solo integrante).
+## 5. Pruebas funcionales con Postman
 
-## 11. Conclusiones
+Capturas en `docs/capturas/` y en el PDF.
 
-La API ordena el registro de incidencias con contrato HTTP claro. Futuro: JPA, JWT, paginación y despliegue cloud.
-
-## Referencias
-
-American Psychological Association. (2020). *Publication manual of the American Psychological Association* (7.ª ed.).  
-Oracle. (2021). *Java SE 17 documentation*.  
-Spring Team. (2024). *Spring Boot reference documentation*.  
-SpringDoc. (2024). *OpenAPI 3 library for Spring Boot*.  
-Zegel. (2023). *Identidad institucional*. https://www.zegel.edu.pe/
-
-## Anexos
-
-**A.** GitHub, README, Postman, capturas, Swagger.  
-**B.** Evidencia por paso de rúbrica (modelado → informe PDF).
+| Prueba | Resultado |
+|--------|-----------|
+| GET listar | 200 |
+| POST crear | 201 |
+| PUT actualizar | 200 |
+| Validación | 400 |
+| No encontrado | 404 |
+| DELETE | 204 |
