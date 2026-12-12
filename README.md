@@ -103,12 +103,13 @@ Al arrancar la aplicación se cargan:
 - Manejo centralizado de errores (`@RestControllerAdvice`)
 - SpringDoc OpenAPI (Swagger UI)
 
-## Informe técnico
+## Informe técnico (formato ZEGEL / APA)
 
 - PDF: [`INFORME_TECNICO.pdf`](INFORME_TECNICO.pdf)
 - Base Markdown: [`INFORME_TECNICO.md`](INFORME_TECNICO.md)
+- HTML fuente: [`docs/INFORME_TECNICO.html`](docs/INFORME_TECNICO.html)
 - Capturas de pruebas: [`docs/capturas/`](docs/capturas/)
-- Evidencias HTML: [`docs/evidencias-postman.html`](docs/evidencias-postman.html)
+- Regenerar PDF: `node docs/generar-informe-zegel.mjs`
 
 ## Repositorio
 
